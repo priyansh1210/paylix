@@ -1,0 +1,48 @@
+# Environment secrets
+.env
+*.env.local
+
+# Go
+backend/vendor/
+backend/*.out
+
+# Hardhat / Solidity
+contracts/node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/.env
+
+# iOS
+mobile/ios/**/.build/
+mobile/ios/**/DerivedData/
+mobile/ios/**/*.xcworkspace/xcuserdata/
+mobile/ios/**/*.xcodeproj/xcuserdata/
+mobile/ios/**/Pods/
+
+# Android
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/build/
+mobile/android/**/*.keystore
+mobile/android/**/*.jks
+
+# Docker
+infrastructure/.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets and tooling (added before first push)
+deployer-wallet.txt
+*.env
+.claude/
+mobile/android/build/
+mobile/android/.idea/
+mobile/android/.kotlin/
+**/node_modules/
+**/artifacts/
+**/cache/
+
+# Local run script with real secrets
+backend/run.ps1

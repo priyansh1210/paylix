@@ -1,0 +1,66 @@
+services:
+  # ── PostgreSQL ────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: paylix-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       paylix
+      POSTGRES_USER:     paylix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paylix"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis ─────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: paylix-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD} --save 60 1
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Go Backend ────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: paylix-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ENV:                        development
+      PORT:                       8080
+      DATABASE_URL:               postgres://paylix:${POSTGRES_PASSWORD}@postgres:5432/paylix?sslmode=disable
+      REDIS_URL:                  redis://:${REDIS_PASSWORD}@redis:6379/0
+      JWT_SECRET:                 ${JWT_SECRET}
+      BACKEND_SIGNER_PRIVATE_KEY: ${BACKEND_SIGNER_PRIVATE_KEY}
+      DEPLOYER_PRIVATE_KEY:       ${DEPLOYER_PRIVATE_KEY}
+      POLYGON_AMOY_RPC:           ${POLYGON_AMOY_RPC}
+      VOUCHER_REDEEMER_ADDRESS:   ${VOUCHER_REDEEMER_ADDRESS}
+      PAYMENT_VAULT_ADDRESS:      ${PAYMENT_VAULT_ADDRESS}
+      LISTENER_START_BLOCK:       ${LISTENER_START_BLOCK}
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
+  redis_data:

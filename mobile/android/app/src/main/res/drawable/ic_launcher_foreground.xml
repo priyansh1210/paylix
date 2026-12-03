@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- "P" lettermark for Paylix -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,24 L34,84 L46,84 L46,60 L62,60 C74,60 82,52 82,42 C82,32 74,24 62,24 Z M46,36 L60,36 C67,36 70,39 70,42 C70,45 67,48 60,48 L46,48 Z" />
+</vector>
